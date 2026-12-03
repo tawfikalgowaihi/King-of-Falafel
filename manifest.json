@@ -1,0 +1,24 @@
+{
+  "name": "ملك الفلافل | حورة",
+  "short_name": "ملك الفلافل",
+  "description": "أطيب المأكولات، الفلافل المقرمشة، الشاورما والعصائر المنعشة. اطلب وجبتك الآن عبر الواتساب!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#10130f",
+  "theme_color": "#10130f",
+  "dir": "rtl",
+  "lang": "ar",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/JjTKq4W1/20261028-131026.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://i.ibb.co/JjTKq4W1/20261028-131026.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
