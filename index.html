@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <title>ملك الفلافل | حورة</title>
+
+  <!-- إعدادات تطبيق الويب الخفيف (PWA) والمعاينة للواتساب -->
+  <meta property="og:title" content="ملك الفلافل | حورة" />
+  <meta property="og:description" content="أطيب المأكولات، الفلافل المقرمشة، الشاورما والعصائر المنعشة. اطلب وجبتك الآن عبر الواتساب!" />
+  <meta property="og:image" content="https://i.ibb.co/JjTKq4W1/20261028-131026.png" />
+  <meta property="og:url" content="https://tawfikalgowaihi.github.io/-/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/JjTKq4W1/20261028-131026.png">
+
+  <!-- دعم التثبيت كتطبيق على الهواتف (iOS & Android) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ملك الفلافل">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/JjTKq4W1/20261028-131026.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- ربط ملف التنسيق الخارجي -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0C1ZZXY44"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W0C1ZZXY44');
+  </script>
+</head>
+<body>
+
+  <!-- واجهة الترحيب (Splash Screen) الفخمة -->
+  <div id="welcomeSplash">
+    <div class="splash-card">
+      <img src="https://i.ibb.co/JjTKq4W1/20261028-131026.png" alt="ملك الفلافل" class="splash-logo">
+      <h2>ملك الفلافل</h2>
+      <p class="welcome-msg">أهلاً بك في البوابة الرسمية للطلب أونلاين.<br>استمتع بألذ المأكولات والفلافل المقرمشة في حورة!</p>
+      <button class="enter-btn" onclick="closeSplash()">
+        <span>🚀</span> دخول إلى الموقع
+      </button>
+    </div>
+  </div>
+
+  <div class="bg"></div>
+
+  <header>
+    <a class="brand" href="#home">
+      <img src="https://i.ibb.co/JjTKq4W1/20261028-131026.png" alt="ملك الفلافل" class="header-logo-img">
+      <div><h1>ملك الفلافل</h1><small>الطعم الذي يستحق التجربة</small></div>
+    </a>
+    <button class="cart-top" onclick="goToCart()">🛒 السلة <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img src="https://i.ibb.co/JjTKq4W1/20261028-131026.png" alt="ملك الفلافل" class="main-hero-logo">
+      <span class="badge">🔥 نكهة مميزة وطازجة يوميًا</span>
+      <h2>مرحبًا بك في<br><span>ملك الفلافل</span></h2>
+      <p>وجبات لذيذة، فلافل مقرمشة، شاورما شهية وعصائر منعشة. اختر طلبك وأرسله مباشرة عبر واتساب.</p>
+      <div class="actions">
+        <a class="btn gold-btn" href="#menu">🍟 تصفح القائمة</a>
+        <a class="btn dark-btn" href="#order">🛵 اطلب الآن</a>
+      </div>
+      <div class="features">
+        <div class="feature"><b>🥙 طازج ولذيذ</b><small>خيارات متنوعة</small></div>
+        <div class="feature"><b>🛵 خدمة توصيل</b><small>حسب المنطقة</small></div>
+        <div class="feature"><b>💬 واتساب</b><small>طلب بخطوات بسيطة</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="heading"><div><h2>🍽️ قائمة الطعام</h2><p>اختر الأصناف وأضفها إلى سلتك</p></div></div>
+      <div class="categories" id="categories">
+        <button class="category-btn active" onclick="filterProducts('فلافل',this)">🧆 الفلافل</button>
+        <button class="category-btn" onclick="filterProducts('وجبات',this)">🍔 الوجبات</button>
+        <button class="category-btn" onclick="filterProducts('شاورما',this)">🌯 الشاورما</button>
+        <button class="category-btn" onclick="filterProducts('عصائر',this)">🥤 العصائر</button>
+        <button class="category-btn" onclick="filterProducts('أخرى',this)">🍟 أخرى</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="heading"><div><h2>🛒 سلة الطلبات</h2><p>راجع طلبك ثم أدخل بياناتك</p></div></div>
+      <div class="order-layout">
+        <div class="panel">
+          <h3>طلبك الحالي</h3>
+          <div id="cartItems"><div class="empty">🛍️<br>سلتك فارغة حاليًا<br>اختر وجباتك من القائمة أولًا.</div></div>
+          <div class="summary">
+            <div class="summary-row"><span>قيمة المنتجات</span><strong id="subtotal">0 ريال</strong></div>
+            <div class="summary-row"><span>رسوم التوصيل</span><strong id="deliveryFee">0 ريال</strong></div>
+            <div class="summary-row total"><span>الإجمالي</span><strong id="total">0 ريال</strong></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📋 تفاصيل وخيارات الطلب</h3>
+          <div class="location-note">📍 <strong>موقع المطعم:</strong> حورة، مقابل محلات بن مخاشن التجارية.<br>👨‍🍳 <strong>الإدارة:</strong> عبدالله بلعيش.</div>
+
+          <label class="form-section-label">طريقة استلام الطلب *</label>
+          <div class="order-type-container">
+            <button type="button" class="type-btn active" id="btnDelivery" onclick="setOrderType('delivery')">🛵 توصيل طلبك للبيت</button>
+            <button type="button" class="type-btn" id="btnPickup" onclick="setOrderType('pickup')">🏪 استلام من المحل</button>
+          </div>
+
+          <form id="orderForm">
+            <div class="form-group"><label for="customerName">الاسم الكامل *</label><input id="customerName" placeholder="اكتب اسمك" required></div>
+            <div class="form-group"><label for="customerPhone">رقم الهاتف *</label><input id="customerPhone" type="tel" inputmode="tel" placeholder="رقم للتواصل معك" required></div>
+
+            <div class="form-group" id="areaGroup">
+              <label for="area">منطقة التوصيل *</label>
+              <select id="area" required>
+                <option value="">اختر منطقتك</option>
+                <option value="حورة">حورة — 500 ريال</option>
+                <option value="سدبة">سدبة — 1500 ريال</option>
+                <option value="بدرة">بدرة — 1500 ريال</option>
+                <option value="ديار الصريمان">ديار الصريمان — 1500 ريال</option>
+                <option value="الحدبة">الحدبة — 1500 ريال</option>
+                <option value="عرض المخاشن">عرض المخاشن — 1500 ريال</option>
+                <option value="الجويب">الجويب — 1500 ريال</option>
+                <option value="الحوطة">الحوطة — 2000 ريال</option>
+                <option value="القفل">القفل — 2000 ريال</option>
+                <option value="لخماس">لخماس — 2000 ريال</option>
+                <option value="فضح">فضح — 2000 ريال</option>
+                <option value="الخدود">الخدود — 2000 ريال</option>
+                <option value="منطقة أبعد">منطقة أبعد — 2500 ريال</option>
+              </select>
+            </div>
+            <div class="form-group" id="addressGroup"><label for="address">تفاصيل الموقع أو أقرب معلم *</label><input id="address" placeholder="القرية، الحي، أقرب معلم" required></div>
+            <div class="form-group">
+              <label for="payment">طريقة الدفع *</label>
+              <select id="payment" required>
+                <option value="">اختر طريقة الدفع</option>
+                <option value="كاش عند الاستلام">كاش عند الاستلام</option>
+                <option value="العمقي (حساب: 254154133)">العمقي — حساب: 254154133</option>
+                <option value="الكريمي (حساب: 3166591952)">الكريمي — حساب: 3166591952</option>
+                <option value="بن دول (حساب: 23169949)">بن دول — حساب: 23169949</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="notes">ملاحظات إضافية (اختياري)</label><textarea id="notes" placeholder="أي تفاصيل إضافية عن طلبك"></textarea></div>
+            <button class="btn gold-btn full-btn" type="submit">📲 إرسال الطلب عبر واتساب</button>
+            <p class="notice">ستُفتح محادثة واتساب برسالة تحتوي على تفاصيل طلبك. راجع الرسالة واضغط إرسال داخل واتساب لتأكيد الطلب.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <strong>ملك الفلافل 🍔</strong><br>
+    حورة — مقابل محلات بن مخاشن التجارية<br>
+    الإدارة: عبدالله بلعيش<br>
+    <span class="dev-credit">تصميم وتطوير: توفيق الجويحي</span><br>
+    <small>الأسعار ورسوم التوصيل بالريال اليمني.</small>
+
+    <div class="rating-section">
+      <h3>تقييمك يسعدنا!</h3>
+      <div class="stars-box">
+        <a href="https://maps.app.goo.gl/fcPXHEhm2mRNWbtZA" target="_blank" title="اضغط لتقييمنا بـ 5 نجوم">
+          <span>⭐⭐⭐⭐⭐</span>
+        </a>
+        <p>اضغط على النجوم لتقييمنا بـ 5 نجوم على خرائط جوجل</p>
+      </div>
+
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.697500352554!2d48.5298132!3d15.8202506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e01430055ce9c39%3A0x4b1639d62f56c905!2z2YXZhNmDINin2YTZgSDZhNin2YHZgQ!5e0!3m2!1sar!2s!4v1700000000000!5m2!1sar!2s" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p class="copyright">جميع الحقوق محفوظة &copy; 2026 ملك الفلافل</p>
+    </div>
+  </footer>
+
+  <!-- أيقونة واتساب احترافية عائمة -->
+  <a class="whatsapp-float" id="whatsappFloat" href="#" aria-label="تواصل عبر واتساب" title="تواصل عبر واتساب">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29.02l6.798-1.782a12.74 12.74 0 0 0 6.106 1.556h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-4.034 1.058 1.076-3.932-.252-.402a10.6 10.6 0 0 1-1.628-5.646c0-5.864 4.772-10.634 10.64-10.634 2.84 0 5.51 1.108 7.518 3.116a10.566 10.566 0 0 1 3.116 7.52c0 5.864-4.772 10.63-10.636 10.63zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.252-.186.214-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.214.052-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.214 2.256 3.444 5.464 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+  </a>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ربط ملف الجافاسكربت الخارجي -->
+  <script src="app.js"></script>
+</body>
+</html>
